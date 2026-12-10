@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a0f3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>カラオケ選曲</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>カラオケ選曲</h1>
+  <p id="volatile" class="note" hidden>この画面を閉じると記録は消えます</p>
+</header>
+
+<main>
+  <!-- おすすめ -->
+  <section id="v-rec" class="view">
+    <div class="row-label">誰が歌う?</div>
+    <div id="who" class="chips" role="radiogroup" aria-label="歌う人"></div>
+    <div class="row-label">場面</div>
+    <div id="scene" class="chips" role="radiogroup" aria-label="場面">
+      <button type="button" data-scene="work">職場</button>
+      <button type="button" data-scene="friends">友だち</button>
+      <button type="button" data-scene="family">家族</button>
+    </div>
+    <div id="cards" class="cards" aria-live="polite"></div>
+    <button type="button" id="more" class="wide">ほかの候補</button>
+  </section>
+
+  <!-- 測る -->
+  <section id="v-measure" class="view" hidden>
+    <label class="field">名前<input id="m-name" autocomplete="off" placeholder="例: じゅんぺい" maxlength="16"></label>
+    <div class="steps" role="tablist">
+      <button type="button" data-step="low" role="tab">① 低い声</button>
+      <button type="button" data-step="high" role="tab">② 高い声</button>
+      <button type="button" data-step="falsetto" role="tab">③ 裏声</button>
+    </div>
+    <p id="m-hint" class="hint"></p>
+    <div class="meter">
+      <div class="now-label">いま</div>
+      <div id="m-now" class="now">—</div>
+    </div>
+    <button type="button" id="m-mic" class="mic">マイク開始</button>
+    <dl class="rec">
+      <div><dt>一番低い声</dt><dd id="r-low">—</dd></div>
+      <div><dt>一番高い声(地声)</dt><dd id="r-high">—</dd></div>
+      <div><dt>一番高い声(裏声)</dt><dd id="r-fal">—</dd></div>
+    </dl>
+    <p id="m-err" class="err" role="alert"></p>
+    <button type="button" id="m-save" class="wide primary">保存</button>
+  </section>
+
+  <!-- メンバー -->
+  <section id="v-members" class="view" hidden>
+    <ul id="members" class="members"></ul>
+    <details id="manual" class="manual">
+      <summary>手入力で追加</summary>
+      <label class="field">名前<input id="f-name" autocomplete="off" maxlength="16"></label>
+      <label class="field">一番低い声<select id="f-low"></select></label>
+      <label class="field">一番高い声(地声)<select id="f-high"></select></label>
+      <label class="field">一番高い声(裏声)<select id="f-fal"></select></label>
+      <p id="f-err" class="err" role="alert"></p>
+      <button type="button" id="f-save" class="wide primary">追加</button>
+    </details>
+    <p class="note small">曲の音域データ: KeyTube(keytube.net)。曲リスト更新日 <span id="updated"></span></p>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button type="button" data-view="v-rec" aria-current="page">おすすめ</button>
+  <button type="button" data-view="v-measure">測る</button>
+  <button type="button" data-view="v-members">メンバー</button>
+</nav>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
