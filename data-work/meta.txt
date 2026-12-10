@@ -1,0 +1,149 @@
+小さな恋のうた|MONGOL800	h	3	1
+天体観測|BUMP OF CHICKEN	h	3	0
+残酷な天使のテーゼ|高橋洋子	h	3	1
+栄光の架橋|ゆず	h	2	1
+糸|中島みゆき	s	1	1
+女々しくて|ゴールデンボンバー	h	3	1
+ultra soul|B'z	h	3	1
+恋|星野源	r	3	1
+ヘビーローテーション|AKB48	h	3	1
+Lemon|米津玄師	r	1	1
+マリーゴールド|あいみょん	r	2	1
+粉雪|レミオロメン	h	2	1
+夏祭り|Whiteberry	h	3	1
+乾杯|長渕剛	s	2	1
+TSUNAMI|サザンオールスターズ	h	2	1
+涙そうそう|夏川りみ	h	1	1
+涙そうそう|BEGIN	h	1	1
+愛は勝つ|KAN	s	3	1
+学園天国|フィンガー5	s	3	1
+白日|King Gnu	r	1	0
+Bling-Bang-Bang-Born|Creepy Nuts	n	3	0
+いとしのエリー|サザンオールスターズ	s	1	1
+真夏の果実|サザンオールスターズ	s	1	1
+勝手にシンドバッド|サザンオールスターズ	s	3	1
+希望の轍|サザンオールスターズ	s	3	1
+innocent world|Mr.Children	h	2	1
+Tomorrow never knows|Mr.Children	h	2	1
+名もなき詩|Mr.Children	h	2	1
+HANABI|Mr.Children	h	2	0
+しるし|Mr.Children	h	1	0
+終わりなき旅|Mr.Children	h	2	1
+シーソーゲーム～勇敢な恋の歌～|Mr.Children	h	3	0
+ロビンソン|スピッツ	h	2	1
+チェリー|スピッツ	h	2	1
+空も飛べるはず|スピッツ	h	2	1
+楓|スピッツ	h	1	0
+渚|スピッツ	h	2	0
+気まぐれロマンティック|いきものがかり	h	3	0
+YELL|いきものがかり	h	1	0
+ありがとう|いきものがかり	h	1	1
+ブルーバード|いきものがかり	h	3	0
+じょいふる|いきものがかり	h	3	0
+瞬き|back number	r	1	0
+高嶺の花子さん|back number	h	3	0
+花束|back number	h	1	0
+ハッピーエンド|back number	r	1	0
+クリスマスソング|back number	r	2	1
+夏色|ゆず	h	3	1
+嗚呼、青春の日々|ゆず	h	3	0
+花|ORANGE RANGE	h	2	0
+イケナイ太陽|ORANGE RANGE	h	3	0
+上海ハニー|ORANGE RANGE	h	3	0
+ロコローション|ORANGE RANGE	h	3	0
+LOVE LOVE LOVE|DREAMS COME TRUE	h	1	1
+未来予想図II|DREAMS COME TRUE	s	1	1
+何度でも|DREAMS COME TRUE	h	2	0
+決戦は金曜日|DREAMS COME TRUE	s	3	0
+SUN|星野源	r	3	0
+ドラえもん|星野源	r	3	1
+Family Song|星野源	r	1	0
+感電|米津玄師	r	3	0
+KICK BACK|米津玄師	r	3	0
+馬と鹿|米津玄師	r	2	0
+ピースサイン|米津玄師	r	3	0
+打上花火|米津玄師	r	2	0
+さよーならまたいつか!|米津玄師	n	2	0
+アイドル|YOASOBI	n	3	1
+群青|YOASOBI	r	3	0
+ハルジオン|YOASOBI	r	2	0
+いつかのメリークリスマス|B'z	h	1	0
+桜坂|福山雅治	h	1	1
+家族になろうよ|福山雅治	h	1	1
+虹|福山雅治	h	2	0
+HELLO|福山雅治	h	3	0
+Happiness|嵐	h	3	1
+A・RA・SHI|嵐	h	3	1
+Love so sweet|嵐	h	3	1
+時代|中島みゆき	s	1	1
+地上の星|中島みゆき	h	2	1
+ファイト!|中島みゆき	s	2	0
+空と君のあいだに|中島みゆき	h	1	0
+赤いスイートピー|松田聖子	s	1	1
+青い珊瑚礁|松田聖子	s	2	1
+SWEET MEMORIES|松田聖子	s	1	0
+上を向いて歩こう|坂本九	s	2	1
+川の流れのように|美空ひばり	s	1	1
+少年時代|井上陽水	s	1	1
+それが大事|大事MANブラザーズバンド	s	3	1
+負けないで|ZARD	s	3	1
+ラブ・ストーリーは突然に|小田和正	s	2	1
+ハナミズキ|一青窈	h	1	1
+愛をこめて花束を|Superfly	h	2	0
+純恋歌|湘南乃風	h	3	0
+さくら|森山直太朗	h	1	1
+さくら|ケツメイシ	h	2	0
+U.S.A.|DA PUMP	r	3	1
+ひまわりの約束|秦基博	h	1	1
+secret base ~君がくれたもの~|ZONE	h	2	0
+若者のすべて|フジファブリック	h	1	0
+全力少年|スキマスイッチ	h	3	0
+First Love|宇多田ヒカル	h	1	1
+天城越え|石川さゆり	s	2	1
+北国の春|千昌夫	s	2	0
+異邦人|久保田早紀	s	2	1
+HOWEVER|GLAY	h	2	0
+どんなときも。|槇原敬之	s	3	1
+新時代|Ado	r	3	0
+怪獣の花唄|Vaundy	r	3	0
+Everything|MISIA	h	1	0
+Brand New|Mrs. GREEN APPLE	n	3	0
+lulu.|Mrs. GREEN APPLE	n	2	0
+IRIS OUT|米津玄師	n	3	0
+運命さがし|マカロニえんぴつ	n	2	0
+マイオンリー|SixTONES	n	2	0
+HAPPY BIRTHDAY|back number	r	2	0
+ブルーアンバー|back number	n	1	0
+Blue Jeans|HANA	n	2	0
+115万キロのフィルム|Official髭男dism	r	2	0
+GOOD DAY|Mrs. GREEN APPLE	n	3	0
+Subtitle|Official髭男dism	r	1	0
+ダーリン|Mrs. GREEN APPLE	n	2	0
+Soranji|Mrs. GREEN APPLE	r	1	0
+AIZO|King Gnu	n	3	0
+青と夏|Mrs. GREEN APPLE	r	3	0
+怪獣|サカナクション	n	2	0
+ライラック|Mrs. GREEN APPLE	n	3	1
+僕のこと|Mrs. GREEN APPLE	r	1	0
+ドライフラワー|優里	r	1	0
+ダンスホール|Mrs. GREEN APPLE	r	3	0
+Never Grow Up|ちゃんみな	r	1	0
+Automatic|宇多田ヒカル	h	2	0
+イエスタデイ|Official髭男dism	r	2	0
+恋人ごっこ|マカロニえんぴつ	r	1	0
+JANE DOE|米津玄師 & 宇多田ヒカル	n	1	0
+Pretender|Official髭男dism	r	2	1
+今夜このまま|あいみょん	r	1	0
+水平線|back number	r	1	0
+ケセラセラ|Mrs. GREEN APPLE	n	3	0
+ヒロイン|back number	h	1	0
+インディゴ地平線|スピッツ	h	1	0
+夜に駆ける|YOASOBI	r	3	1
+恋の前ならえ|Official髭男dism	n	2	0
+晴々|緑黄色社会	n	2	0
+花|藤井風	n	2	0
+ガーデン|藤井風	r	1	0
+Supermarket|SEKAI NO OWARI	n	2	0
+スターダスト|Official髭男dism	n	2	0
+君はロックを聴かない|あいみょん	r	2	0
+ハルノヒ|あいみょん	r	2	0
