@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マイク試作</title>
+<style>body{font:18px system-ui;margin:0;padding:24px;text-align:center}button{font-size:20px;padding:14px 28px;border-radius:12px}#hz{font-size:64px;font-weight:700;margin:32px 0}#err{color:#c00}</style>
+</head><body>
+<h1>マイク試作</h1>
+<p>ボタンを押して、声を出してください。</p>
+<button id="go">マイク開始</button>
+<div id="hz">—</div><div id="err"></div>
+<script>
+{
+  const hzEl = document.getElementById('hz'), errEl = document.getElementById('err');
+  function detect(buf, sr) {
+    let rms = 0; for (const v of buf) rms += v * v; rms = Math.sqrt(rms / buf.length);
+    if (rms < 0.01) return null;
+    const minLag = Math.floor(sr / 1100), maxLag = Math.floor(sr / 70);
+    let best = 0, bestLag = -1;
+    for (let lag = minLag; lag <= maxLag; lag++) {
+      let s = 0, n = 0;
+      for (let i = 0; i + lag < buf.length; i++) { s += buf[i] * buf[i + lag]; n += buf[i] * buf[i] + buf[i + lag] * buf[i + lag]; }
+      const v = 2 * s / n; if (v > best) { best = v; bestLag = lag; }
+    }
+    return best > 0.8 ? sr / bestLag : null;
+  }
+  document.getElementById('go').addEventListener('click', async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const an = ctx.createAnalyser(); an.fftSize = 2048;
+      ctx.createMediaStreamSource(stream).connect(an);
+      const buf = new Float32Array(an.fftSize);
+      const loop = () => { an.getFloatTimeDomainData(buf); const f = detect(buf, ctx.sampleRate); if (f) hzEl.textContent = f.toFixed(1) + ' Hz'; requestAnimationFrame(loop); };
+      loop();
+    } catch (e) { errEl.textContent = e.name + ': ' + e.message; }
+  });
+}
+</script>
+</body></html>
