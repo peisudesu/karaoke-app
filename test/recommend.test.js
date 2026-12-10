@@ -30,3 +30,11 @@ test('each result carries its verdict', () => {
   const r = recommend(me, [c], 'work')[0];
   assert.deepEqual(r.verdict, { status: 'shift', key: -2, octave: 0 });
 });
+
+test('friends favours songs young people know; work and family favour reach', () => {
+  const young = song({ id: 'y', low: 48, high: 65, hype: 3, scenes: ['friends', 'work', 'family'], gens: ['10s', '20s', '30s'] });
+  const old = song({ id: 'o', low: 48, high: 65, hype: 3, scenes: ['friends', 'work', 'family'], gens: ['30s', '40s', '50s', '60s'] });
+  assert.equal(recommend(me, [old, young], 'friends')[0].song.id, 'y');
+  assert.equal(recommend(me, [young, old], 'work')[0].song.id, 'o');
+  assert.equal(recommend(me, [young, old], 'family')[0].song.id, 'o');
+});

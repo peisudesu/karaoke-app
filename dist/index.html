@@ -76,6 +76,9 @@ main{padding:0 18px;max-width:560px;margin:0 auto}
 .tabs button{min-height:60px;border:0;background:transparent;color:var(--mute);font-weight:700}
 .tabs button[aria-current=page]{color:var(--accent)}
 .linkish{background:none;border:0;color:var(--accent);text-decoration:underline;font-weight:700;min-height:44px;padding:0 4px}
+.microw{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:14px 0}
+.microw .mic{margin:0}
+.redo{min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -112,7 +115,7 @@ main{padding:0 18px;max-width:560px;margin:0 auto}
       <div class="now-label">いま</div>
       <div id="m-now" class="now">—</div>
     </div>
-    <button type="button" id="m-mic" class="mic">マイク開始</button>
+    <div class="microw"><button type="button" id="m-mic" class="mic">マイク開始</button><button type="button" id="m-redo" class="redo">この段階をやり直す</button></div>
     <dl class="rec">
       <div><dt>一番低い声</dt><dd id="r-low">—</dd></div>
       <div><dt>一番高い声(地声)</dt><dd id="r-high">—</dd></div>
@@ -291,7 +294,10 @@ function score(song, verdict, scene) {
   let s = 0;
   if (song.scenes.includes(scene)) s += 4;
   s += song.hype * 1.5;
-  s += song.gens.length * 0.5;
+  // Among friends, what the young crowd knows lifts the room; at work and
+  // with family, a song every generation knows does.
+  if (scene === 'friends') s += song.gens.includes('10s') && !song.gens.includes('50s') ? 2.5 : 0;
+  else s += song.gens.length * 0.5;
   if (verdict.status === 'original') s += 1;
   s -= Math.abs(verdict.key) * 0.2;
   if (verdict.octave !== 0) s -= 0.5;
@@ -380,8 +386,8 @@ const SONGS = [{"id":"s001","title":"小さな恋のうた","artist":"MONGOL800"
 {"id":"s017","title":"涙そうそう","artist":"BEGIN","low":50,"high":66,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":1,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/25310"},
 {"id":"s018","title":"愛は勝つ","artist":"KAN","low":52,"high":68,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":3,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/10032"},
 {"id":"s019","title":"学園天国","artist":"フィンガー5","low":59,"high":76,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":3,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/30398"},
-{"id":"s020","title":"白日","artist":"King Gnu","low":46,"high":77,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/67"},
-{"id":"s021","title":"Bling-Bang-Bang-Born","artist":"Creepy Nuts","low":50,"high":69,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":3,"scenes":["friends"],"source":"https://keytube.net/song/detail/106188"},
+{"id":"s020","title":"白日","artist":"King Gnu","low":46,"high":77,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/67"},
+{"id":"s021","title":"Bling-Bang-Bang-Born","artist":"Creepy Nuts","low":50,"high":69,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/106188"},
 {"id":"s022","title":"いとしのエリー","artist":"サザンオールスターズ","low":50,"high":78,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":1,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/864"},
 {"id":"s023","title":"真夏の果実","artist":"サザンオールスターズ","low":47,"high":71,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":1,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/33556"},
 {"id":"s024","title":"勝手にシンドバッド","artist":"サザンオールスターズ","low":50,"high":69,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":3,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/34882"},
@@ -389,38 +395,38 @@ const SONGS = [{"id":"s001","title":"小さな恋のうた","artist":"MONGOL800"
 {"id":"s026","title":"innocent world","artist":"Mr.Children","low":49,"high":71,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":2,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/16737"},
 {"id":"s027","title":"Tomorrow never knows","artist":"Mr.Children","low":50,"high":71,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":2,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/408"},
 {"id":"s028","title":"名もなき詩","artist":"Mr.Children","low":48,"high":70,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":2,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/406"},
-{"id":"s029","title":"HANABI","artist":"Mr.Children","low":48,"high":69,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/426"},
-{"id":"s030","title":"しるし","artist":"Mr.Children","low":46,"high":71,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/421"},
+{"id":"s029","title":"HANABI","artist":"Mr.Children","low":48,"high":69,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["work"],"source":"https://keytube.net/song/detail/426"},
+{"id":"s030","title":"しるし","artist":"Mr.Children","low":46,"high":71,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/421"},
 {"id":"s031","title":"終わりなき旅","artist":"Mr.Children","low":48,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":2,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/409"},
 {"id":"s032","title":"シーソーゲーム～勇敢な恋の歌～","artist":"Mr.Children","low":48,"high":71,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/405"},
 {"id":"s033","title":"ロビンソン","artist":"スピッツ","low":53,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":2,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/302"},
 {"id":"s034","title":"チェリー","artist":"スピッツ","low":52,"high":69,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":2,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/305"},
 {"id":"s035","title":"空も飛べるはず","artist":"スピッツ","low":55,"high":69,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":2,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/299"},
-{"id":"s036","title":"楓","artist":"スピッツ","low":53,"high":70,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/292"},
-{"id":"s037","title":"渚","artist":"スピッツ","low":52,"high":71,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/306"},
+{"id":"s036","title":"楓","artist":"スピッツ","low":53,"high":70,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/292"},
+{"id":"s037","title":"渚","artist":"スピッツ","low":52,"high":71,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["work"],"source":"https://keytube.net/song/detail/306"},
 {"id":"s038","title":"気まぐれロマンティック","artist":"いきものがかり","low":57,"high":73,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/3775"},
-{"id":"s039","title":"YELL","artist":"いきものがかり","low":53,"high":72,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/3776"},
+{"id":"s039","title":"YELL","artist":"いきものがかり","low":53,"high":72,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/3776"},
 {"id":"s040","title":"ありがとう","artist":"いきものがかり","low":53,"high":72,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":1,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/14782"},
 {"id":"s041","title":"ブルーバード","artist":"いきものがかり","low":57,"high":73,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/17933"},
 {"id":"s042","title":"じょいふる","artist":"いきものがかり","low":62,"high":74,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/30146"},
-{"id":"s043","title":"瞬き","artist":"back number","low":53,"high":72,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/12627"},
+{"id":"s043","title":"瞬き","artist":"back number","low":53,"high":72,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/12627"},
 {"id":"s044","title":"高嶺の花子さん","artist":"back number","low":50,"high":73,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/14590"},
-{"id":"s045","title":"花束","artist":"back number","low":45,"high":72,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/18023"},
-{"id":"s046","title":"ハッピーエンド","artist":"back number","low":48,"high":69,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/27834"},
+{"id":"s045","title":"花束","artist":"back number","low":45,"high":72,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/18023"},
+{"id":"s046","title":"ハッピーエンド","artist":"back number","low":48,"high":69,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/27834"},
 {"id":"s047","title":"クリスマスソング","artist":"back number","low":47,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":2,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/28154"},
 {"id":"s048","title":"夏色","artist":"ゆず","low":58,"high":72,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":3,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/17604"},
 {"id":"s049","title":"嗚呼、青春の日々","artist":"ゆず","low":54,"high":70,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/268"},
-{"id":"s050","title":"花","artist":"ORANGE RANGE","low":43,"high":65,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/13908"},
+{"id":"s050","title":"花","artist":"ORANGE RANGE","low":43,"high":65,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["work"],"source":"https://keytube.net/song/detail/13908"},
 {"id":"s051","title":"イケナイ太陽","artist":"ORANGE RANGE","low":50,"high":71,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/828"},
 {"id":"s052","title":"上海ハニー","artist":"ORANGE RANGE","low":54,"high":67,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/31574"},
 {"id":"s053","title":"ロコローション","artist":"ORANGE RANGE","low":49,"high":68,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/16873"},
 {"id":"s054","title":"LOVE LOVE LOVE","artist":"DREAMS COME TRUE","low":56,"high":71,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":1,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/10193"},
 {"id":"s055","title":"未来予想図II","artist":"DREAMS COME TRUE","low":53,"high":75,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":1,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/719"},
-{"id":"s056","title":"何度でも","artist":"DREAMS COME TRUE","low":58,"high":73,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/730"},
-{"id":"s057","title":"決戦は金曜日","artist":"DREAMS COME TRUE","low":50,"high":79,"falsettoHigh":null,"gens":["40s","50s","60s"],"hype":3,"scenes":["friends","family"],"source":"https://keytube.net/song/detail/720"},
+{"id":"s056","title":"何度でも","artist":"DREAMS COME TRUE","low":58,"high":73,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["work"],"source":"https://keytube.net/song/detail/730"},
+{"id":"s057","title":"決戦は金曜日","artist":"DREAMS COME TRUE","low":50,"high":79,"falsettoHigh":null,"gens":["40s","50s","60s"],"hype":3,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/720"},
 {"id":"s058","title":"SUN","artist":"星野源","low":42,"high":69,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/773"},
 {"id":"s059","title":"ドラえもん","artist":"星野源","low":43,"high":66,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":3,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/779"},
-{"id":"s060","title":"Family Song","artist":"星野源","low":41,"high":74,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/778"},
+{"id":"s060","title":"Family Song","artist":"星野源","low":41,"high":74,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/778"},
 {"id":"s061","title":"感電","artist":"米津玄師","low":46,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/27410"},
 {"id":"s062","title":"KICK BACK","artist":"米津玄師","low":41,"high":70,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/88446"},
 {"id":"s063","title":"馬と鹿","artist":"米津玄師","low":48,"high":70,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":2,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/23"},
@@ -430,21 +436,21 @@ const SONGS = [{"id":"s001","title":"小さな恋のうた","artist":"MONGOL800"
 {"id":"s067","title":"アイドル","artist":"YOASOBI","low":54,"high":77,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":3,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/97787"},
 {"id":"s068","title":"群青","artist":"YOASOBI","low":53,"high":77,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/33722"},
 {"id":"s069","title":"ハルジオン","artist":"YOASOBI","low":55,"high":75,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":2,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/20494"},
-{"id":"s070","title":"いつかのメリークリスマス","artist":"B'z","low":52,"high":69,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/42958"},
+{"id":"s070","title":"いつかのメリークリスマス","artist":"B'z","low":52,"high":69,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/42958"},
 {"id":"s071","title":"桜坂","artist":"福山雅治","low":42,"high":65,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":1,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/16697"},
 {"id":"s072","title":"家族になろうよ","artist":"福山雅治","low":48,"high":68,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":1,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/14709"},
-{"id":"s073","title":"虹","artist":"福山雅治","low":48,"high":64,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/27248"},
+{"id":"s073","title":"虹","artist":"福山雅治","low":48,"high":64,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["work"],"source":"https://keytube.net/song/detail/27248"},
 {"id":"s074","title":"HELLO","artist":"福山雅治","low":51,"high":66,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/5120"},
 {"id":"s075","title":"Happiness","artist":"嵐","low":50,"high":70,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":3,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/3180"},
 {"id":"s076","title":"A・RA・SHI","artist":"嵐","low":41,"high":69,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":3,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/3177"},
 {"id":"s077","title":"Love so sweet","artist":"嵐","low":50,"high":69,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":3,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/3179"},
 {"id":"s078","title":"時代","artist":"中島みゆき","low":53,"high":70,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":1,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/37023"},
 {"id":"s079","title":"地上の星","artist":"中島みゆき","low":53,"high":70,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":2,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/24005"},
-{"id":"s080","title":"ファイト!","artist":"中島みゆき","low":48,"high":62,"falsettoHigh":null,"gens":["40s","50s","60s"],"hype":2,"scenes":["friends","family"],"source":"https://keytube.net/song/detail/26660"},
-{"id":"s081","title":"空と君のあいだに","artist":"中島みゆき","low":54,"high":71,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/60149"},
+{"id":"s080","title":"ファイト!","artist":"中島みゆき","low":48,"high":62,"falsettoHigh":null,"gens":["40s","50s","60s"],"hype":2,"scenes":["work","family"],"source":"https://keytube.net/song/detail/26660"},
+{"id":"s081","title":"空と君のあいだに","artist":"中島みゆき","low":54,"high":71,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/60149"},
 {"id":"s082","title":"赤いスイートピー","artist":"松田聖子","low":55,"high":72,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":1,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/8619"},
 {"id":"s083","title":"青い珊瑚礁","artist":"松田聖子","low":56,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":2,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/28328"},
-{"id":"s084","title":"SWEET MEMORIES","artist":"松田聖子","low":55,"high":72,"falsettoHigh":null,"gens":["40s","50s","60s"],"hype":1,"scenes":["friends","family"],"source":"https://keytube.net/song/detail/20077"},
+{"id":"s084","title":"SWEET MEMORIES","artist":"松田聖子","low":55,"high":72,"falsettoHigh":null,"gens":["40s","50s","60s"],"hype":1,"scenes":["family"],"source":"https://keytube.net/song/detail/20077"},
 {"id":"s085","title":"上を向いて歩こう","artist":"坂本九","low":50,"high":65,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":2,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/14943"},
 {"id":"s086","title":"川の流れのように","artist":"美空ひばり","low":49,"high":74,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":1,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/688"},
 {"id":"s087","title":"少年時代","artist":"井上陽水","low":52,"high":65,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":1,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/28064"},
@@ -452,60 +458,60 @@ const SONGS = [{"id":"s001","title":"小さな恋のうた","artist":"MONGOL800"
 {"id":"s089","title":"負けないで","artist":"ZARD","low":55,"high":74,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":3,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/10077"},
 {"id":"s090","title":"ラブ・ストーリーは突然に","artist":"小田和正","low":52,"high":71,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":2,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/10014"},
 {"id":"s091","title":"ハナミズキ","artist":"一青窈","low":55,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":1,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/188"},
-{"id":"s092","title":"愛をこめて花束を","artist":"Superfly","low":55,"high":76,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/359"},
+{"id":"s092","title":"愛をこめて花束を","artist":"Superfly","low":55,"high":76,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["work"],"source":"https://keytube.net/song/detail/359"},
 {"id":"s093","title":"純恋歌","artist":"湘南乃風","low":50,"high":69,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/2119"},
 {"id":"s094","title":"さくら","artist":"森山直太朗","low":52,"high":72,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":1,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/9074"},
-{"id":"s095","title":"さくら","artist":"ケツメイシ","low":51,"high":67,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/16188"},
+{"id":"s095","title":"さくら","artist":"ケツメイシ","low":51,"high":67,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["work"],"source":"https://keytube.net/song/detail/16188"},
 {"id":"s096","title":"U.S.A.","artist":"DA PUMP","low":59,"high":71,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":3,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/12202"},
 {"id":"s097","title":"ひまわりの約束","artist":"秦基博","low":53,"high":70,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":1,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/14529"},
-{"id":"s098","title":"secret base ~君がくれたもの~","artist":"ZONE","low":58,"high":73,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/36594"},
-{"id":"s099","title":"若者のすべて","artist":"フジファブリック","low":46,"high":68,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/2041"},
+{"id":"s098","title":"secret base ~君がくれたもの~","artist":"ZONE","low":58,"high":73,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["work"],"source":"https://keytube.net/song/detail/36594"},
+{"id":"s099","title":"若者のすべて","artist":"フジファブリック","low":46,"high":68,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/2041"},
 {"id":"s100","title":"全力少年","artist":"スキマスイッチ","low":50,"high":70,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/161"},
 {"id":"s101","title":"First Love","artist":"宇多田ヒカル","low":52,"high":77,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":1,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/1089"},
 {"id":"s102","title":"天城越え","artist":"石川さゆり","low":53,"high":75,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":2,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/19541"},
-{"id":"s103","title":"北国の春","artist":"千昌夫","low":45,"high":63,"falsettoHigh":null,"gens":["40s","50s","60s"],"hype":2,"scenes":["friends","family"],"source":"https://keytube.net/song/detail/18024"},
+{"id":"s103","title":"北国の春","artist":"千昌夫","low":45,"high":63,"falsettoHigh":null,"gens":["40s","50s","60s"],"hype":2,"scenes":["work","family"],"source":"https://keytube.net/song/detail/18024"},
 {"id":"s104","title":"異邦人","artist":"久保田早紀","low":48,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":2,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/10045"},
-{"id":"s105","title":"HOWEVER","artist":"GLAY","low":51,"high":73,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/1322"},
+{"id":"s105","title":"HOWEVER","artist":"GLAY","low":51,"high":73,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["work"],"source":"https://keytube.net/song/detail/1322"},
 {"id":"s106","title":"どんなときも。","artist":"槇原敬之","low":52,"high":70,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":3,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/1739"},
 {"id":"s107","title":"新時代","artist":"Ado","low":52,"high":78,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/80621"},
 {"id":"s108","title":"怪獣の花唄","artist":"Vaundy","low":50,"high":74,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/24128"},
-{"id":"s109","title":"Everything","artist":"MISIA","low":55,"high":75,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/578"},
-{"id":"s110","title":"Brand New","artist":"Mrs. GREEN APPLE","low":50,"high":76,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":3,"scenes":["friends"],"source":"https://keytube.net/song/detail/182380"},
+{"id":"s109","title":"Everything","artist":"MISIA","low":55,"high":75,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/578"},
+{"id":"s110","title":"Brand New","artist":"Mrs. GREEN APPLE","low":50,"high":76,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/182380"},
 {"id":"s111","title":"lulu.","artist":"Mrs. GREEN APPLE","low":49,"high":75,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":2,"scenes":["friends"],"source":"https://keytube.net/song/detail/164085"},
-{"id":"s112","title":"IRIS OUT","artist":"米津玄師","low":46,"high":69,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":3,"scenes":["friends"],"source":"https://keytube.net/song/detail/147410"},
+{"id":"s112","title":"IRIS OUT","artist":"米津玄師","low":46,"high":69,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/147410"},
 {"id":"s113","title":"運命さがし","artist":"マカロニえんぴつ","low":50,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":2,"scenes":["friends"],"source":"https://keytube.net/song/detail/190702"},
 {"id":"s114","title":"マイオンリー","artist":"SixTONES","low":49,"high":71,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":2,"scenes":["friends"],"source":"https://keytube.net/song/detail/182382"},
 {"id":"s115","title":"HAPPY BIRTHDAY","artist":"back number","low":44,"high":71,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":2,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/25327"},
 {"id":"s116","title":"ブルーアンバー","artist":"back number","low":46,"high":71,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/159092"},
 {"id":"s117","title":"Blue Jeans","artist":"HANA","low":52,"high":71,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":2,"scenes":["friends"],"source":"https://keytube.net/song/detail/141480"},
 {"id":"s118","title":"115万キロのフィルム","artist":"Official髭男dism","low":50,"high":72,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":2,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/35"},
-{"id":"s119","title":"GOOD DAY","artist":"Mrs. GREEN APPLE","low":50,"high":74,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":3,"scenes":["friends"],"source":"https://keytube.net/song/detail/148756"},
-{"id":"s120","title":"Subtitle","artist":"Official髭男dism","low":51,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/87434"},
+{"id":"s119","title":"GOOD DAY","artist":"Mrs. GREEN APPLE","low":50,"high":74,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/148756"},
+{"id":"s120","title":"Subtitle","artist":"Official髭男dism","low":51,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/87434"},
 {"id":"s121","title":"ダーリン","artist":"Mrs. GREEN APPLE","low":50,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":2,"scenes":["friends"],"source":"https://keytube.net/song/detail/119229"},
-{"id":"s122","title":"Soranji","artist":"Mrs. GREEN APPLE","low":48,"high":78,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/89857"},
-{"id":"s123","title":"AIZO","artist":"King Gnu","low":50,"high":70,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":3,"scenes":["friends"],"source":"https://keytube.net/song/detail/163501"},
+{"id":"s122","title":"Soranji","artist":"Mrs. GREEN APPLE","low":48,"high":78,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/89857"},
+{"id":"s123","title":"AIZO","artist":"King Gnu","low":50,"high":70,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/163501"},
 {"id":"s124","title":"青と夏","artist":"Mrs. GREEN APPLE","low":41,"high":76,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/125"},
 {"id":"s125","title":"怪獣","artist":"サカナクション","low":53,"high":71,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":2,"scenes":["friends"],"source":"https://keytube.net/song/detail/126082"},
 {"id":"s126","title":"ライラック","artist":"Mrs. GREEN APPLE","low":52,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":3,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/109940"},
-{"id":"s127","title":"僕のこと","artist":"Mrs. GREEN APPLE","low":50,"high":75,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/9841"},
-{"id":"s128","title":"ドライフラワー","artist":"優里","low":41,"high":72,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/36683"},
+{"id":"s127","title":"僕のこと","artist":"Mrs. GREEN APPLE","low":50,"high":75,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/9841"},
+{"id":"s128","title":"ドライフラワー","artist":"優里","low":41,"high":72,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/36683"},
 {"id":"s129","title":"ダンスホール","artist":"Mrs. GREEN APPLE","low":57,"high":78,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/80615"},
-{"id":"s130","title":"Never Grow Up","artist":"ちゃんみな","low":53,"high":75,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/1293"},
-{"id":"s131","title":"Automatic","artist":"宇多田ヒカル","low":54,"high":76,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/17453"},
+{"id":"s130","title":"Never Grow Up","artist":"ちゃんみな","low":53,"high":75,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/1293"},
+{"id":"s131","title":"Automatic","artist":"宇多田ヒカル","low":54,"high":76,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":2,"scenes":["work"],"source":"https://keytube.net/song/detail/17453"},
 {"id":"s132","title":"イエスタデイ","artist":"Official髭男dism","low":51,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":2,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/42"},
-{"id":"s133","title":"恋人ごっこ","artist":"マカロニえんぴつ","low":54,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/23543"},
+{"id":"s133","title":"恋人ごっこ","artist":"マカロニえんぴつ","low":54,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/23543"},
 {"id":"s134","title":"JANE DOE","artist":"米津玄師 & 宇多田ヒカル","low":48,"high":75,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/152201"},
 {"id":"s135","title":"Pretender","artist":"Official髭男dism","low":51,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":2,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/40"},
-{"id":"s136","title":"今夜このまま","artist":"あいみょん","low":56,"high":75,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/54"},
-{"id":"s137","title":"水平線","artist":"back number","low":49,"high":72,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/57769"},
-{"id":"s138","title":"ケセラセラ","artist":"Mrs. GREEN APPLE","low":50,"high":77,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":3,"scenes":["friends"],"source":"https://keytube.net/song/detail/107102"},
-{"id":"s139","title":"ヒロイン","artist":"back number","low":50,"high":71,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/18527"},
-{"id":"s140","title":"インディゴ地平線","artist":"スピッツ","low":50,"high":71,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/290"},
+{"id":"s136","title":"今夜このまま","artist":"あいみょん","low":56,"high":75,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/54"},
+{"id":"s137","title":"水平線","artist":"back number","low":49,"high":72,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/57769"},
+{"id":"s138","title":"ケセラセラ","artist":"Mrs. GREEN APPLE","low":50,"high":77,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":3,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/107102"},
+{"id":"s139","title":"ヒロイン","artist":"back number","low":50,"high":71,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/18527"},
+{"id":"s140","title":"インディゴ地平線","artist":"スピッツ","low":50,"high":71,"falsettoHigh":null,"gens":["20s","30s","40s","50s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/290"},
 {"id":"s141","title":"夜に駆ける","artist":"YOASOBI","low":55,"high":77,"falsettoHigh":null,"gens":["10s","20s","30s","40s","50s","60s"],"hype":3,"scenes":["friends","work","family"],"source":"https://keytube.net/song/detail/23502"},
 {"id":"s142","title":"恋の前ならえ","artist":"Official髭男dism","low":53,"high":74,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":2,"scenes":["friends"],"source":"https://keytube.net/song/detail/25"},
 {"id":"s143","title":"晴々","artist":"緑黄色社会","low":55,"high":76,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":2,"scenes":["friends"],"source":"https://keytube.net/song/detail/184724"},
 {"id":"s144","title":"花","artist":"藤井風","low":48,"high":71,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":2,"scenes":["friends"],"source":"https://keytube.net/song/detail/140920"},
-{"id":"s145","title":"ガーデン","artist":"藤井風","low":47,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/75252"},
+{"id":"s145","title":"ガーデン","artist":"藤井風","low":47,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":1,"scenes":["friends"],"source":"https://keytube.net/song/detail/75252"},
 {"id":"s146","title":"Supermarket","artist":"SEKAI NO OWARI","low":46,"high":66,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":2,"scenes":["friends"],"source":"https://keytube.net/song/detail/191763"},
 {"id":"s147","title":"スターダスト","artist":"Official髭男dism","low":51,"high":75,"falsettoHigh":null,"gens":["10s","20s","30s"],"hype":2,"scenes":["friends"],"source":"https://keytube.net/song/detail/172696"},
 {"id":"s148","title":"君はロックを聴かない","artist":"あいみょん","low":52,"high":73,"falsettoHigh":null,"gens":["10s","20s","30s","40s"],"hype":2,"scenes":["friends","work"],"source":"https://keytube.net/song/detail/50"},
@@ -616,12 +622,18 @@ const SONGS = [{"id":"s001","title":"小さな恋のうた","artist":"MONGOL800"
   }
   for (const b of document.querySelectorAll('.steps button')) b.addEventListener('click', () => { step = b.dataset.step; renderMeasure(); });
 
+  let starting = false;
   async function startMic() {
+    if (starting || mic) return;
+    starting = true;
     $('m-err').textContent = '';
+    // iOS: create and resume the AudioContext inside the tap, before any await.
+    let ctx = null, stream = null;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      await ctx.resume();
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const resumed = ctx.resume();
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      await resumed;
       const an = ctx.createAnalyser(); an.fftSize = 2048;
       ctx.createMediaStreamSource(stream).connect(an);
       mic = { ctx, stream, an, buf: new Float32Array(an.fftSize), raf: 0 };
@@ -639,9 +651,13 @@ const SONGS = [{"id":"s001","title":"小さな恋のうた","artist":"MONGOL800"
       };
       loop();
     } catch (e) {
-      stopMic();
+      if (stream) for (const t of stream.getTracks()) t.stop();
+      if (ctx) ctx.close().catch(() => {});
+      mic = null;
       $('m-err').innerHTML = 'マイクが使えませんでした。手入力で登録できます。 <button type="button" id="to-manual" class="linkish">手入力へ</button>';
       $('to-manual').addEventListener('click', () => { go('v-members'); $('manual').open = true; });
+    } finally {
+      starting = false;
     }
   }
   function stopMic() {
@@ -654,6 +670,7 @@ const SONGS = [{"id":"s001","title":"小さな恋のうた","artist":"MONGOL800"
     $('m-now').textContent = '—';
   }
   $('m-mic').addEventListener('click', () => (mic ? stopMic() : startMic()));
+  $('m-redo').addEventListener('click', () => { caps[step].reset(); $('m-now').textContent = '—'; renderMeasure(); });
 
   $('m-save').addEventListener('click', () => {
     const name = $('m-name').value.trim();

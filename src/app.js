@@ -103,12 +103,18 @@ import { SONGS, SONGS_UPDATED } from './songs.js';
   }
   for (const b of document.querySelectorAll('.steps button')) b.addEventListener('click', () => { step = b.dataset.step; renderMeasure(); });
 
+  let starting = false;
   async function startMic() {
+    if (starting || mic) return;
+    starting = true;
     $('m-err').textContent = '';
+    // iOS: create and resume the AudioContext inside the tap, before any await.
+    let ctx = null, stream = null;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      await ctx.resume();
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const resumed = ctx.resume();
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      await resumed;
       const an = ctx.createAnalyser(); an.fftSize = 2048;
       ctx.createMediaStreamSource(stream).connect(an);
       mic = { ctx, stream, an, buf: new Float32Array(an.fftSize), raf: 0 };
@@ -126,9 +132,13 @@ import { SONGS, SONGS_UPDATED } from './songs.js';
       };
       loop();
     } catch (e) {
-      stopMic();
+      if (stream) for (const t of stream.getTracks()) t.stop();
+      if (ctx) ctx.close().catch(() => {});
+      mic = null;
       $('m-err').innerHTML = 'マイクが使えませんでした。手入力で登録できます。 <button type="button" id="to-manual" class="linkish">手入力へ</button>';
       $('to-manual').addEventListener('click', () => { go('v-members'); $('manual').open = true; });
+    } finally {
+      starting = false;
     }
   }
   function stopMic() {
@@ -141,6 +151,7 @@ import { SONGS, SONGS_UPDATED } from './songs.js';
     $('m-now').textContent = '—';
   }
   $('m-mic').addEventListener('click', () => (mic ? stopMic() : startMic()));
+  $('m-redo').addEventListener('click', () => { caps[step].reset(); $('m-now').textContent = '—'; renderMeasure(); });
 
   $('m-save').addEventListener('click', () => {
     const name = $('m-name').value.trim();

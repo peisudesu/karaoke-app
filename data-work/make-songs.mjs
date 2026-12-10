@@ -15,9 +15,11 @@ readFileSync(new URL('raw.tsv', dir), 'utf8').trim().split('\n').forEach((l, i) 
   const low = nameToMidi(lo), high = nameToMidi(hi);
   if (low == null || high == null) throw new Error(`bad note: ${l}`);
   const gens = m.anthem ? ALL : GENS[m.era];
-  const scenes = ['friends'];
-  if (gens.length >= 4) scenes.push('work');
+  const scenes = [];
+  if (m.anthem || m.era === 'n' || m.era === 'r' || m.hype === 3) scenes.push('friends');
+  if (m.anthem || (m.era !== 'n' && m.hype >= 2) || (m.era === 'n' && m.hype === 3)) scenes.push('work');
   if (m.anthem || m.era === 's') scenes.push('family');
+  if (!scenes.length) scenes.push('friends');
   songs.push({ id: 's' + String(i + 1).padStart(3, '0'), title, artist, low, high, falsettoHigh: null, gens, hype: m.hype, scenes, source });
 });
 if (missing.length) throw new Error('no meta: ' + missing.join(', '));

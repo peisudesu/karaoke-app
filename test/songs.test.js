@@ -22,3 +22,18 @@ test('song list is large enough and well-formed', () => {
 test('every scene has songs', () => {
   for (const sc of ['work', 'friends', 'family']) assert.ok(SONGS.filter(s => s.scenes.includes(sc)).length >= 30, sc);
 });
+
+test('scenes discriminate and recent hits reach friends and work', async () => {
+  const { recommend } = await import('../src/recommend.js');
+  const recent = s => s.gens.includes('10s');
+  assert.ok(SONGS.some(s => !s.scenes.includes('friends')), 'friends must not be universal');
+  assert.ok(SONGS.filter(s => recent(s) && s.scenes.includes('friends')).length >= 40);
+  assert.ok(SONGS.filter(s => recent(s) && s.scenes.includes('work')).length >= 10);
+  for (const range of [{ low: 43, high: 67, falsettoHigh: null }, { low: 53, high: 72, falsettoHigh: null }]) {
+    const top = sc => recommend(range, SONGS, sc).slice(0, 9).map(r => r.song.id);
+    const friendsTop = recommend(range, SONGS, 'friends').slice(0, 9).map(r => r.song);
+    assert.ok(friendsTop.filter(recent).length >= 3, 'friends top 9 has recent hits');
+    assert.notDeepEqual(top('friends'), top('work'));
+    assert.notDeepEqual(top('friends'), top('family'));
+  }
+});
